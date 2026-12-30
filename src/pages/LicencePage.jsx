@@ -1,8 +1,10 @@
 import { FileText, UserCheck, ShieldCheck, Clock, MapPin } from 'lucide-react';
 import pharmacistProfileImg from '../assets/images/pharmacist-profile.jpg';
 import { pharmacyConfig } from '../config/pharmacyConfig';
+import { usePharmacyStore } from '../context/PharmacyStoreContext';
 
 export function LicencePage() {
+  const { publicPharmacyInfo, pharmacist } = usePharmacyStore();
   return (
     <div className="pb-10">
       {/* Page Intro Header */}
@@ -48,7 +50,7 @@ export function LicencePage() {
           </div>
 
           <div className="grid gap-4 p-6 sm:grid-cols-2 sm:p-8">
-            {pharmacyConfig.licence.items.map((item) => (
+            {publicPharmacyInfo.licenceItems.map((item) => (
               <div
                 key={item.label}
                 className="flex flex-col justify-between rounded-2xl border border-[#F0EDF8] bg-canvas p-4 sm:p-5"
@@ -97,8 +99,8 @@ export function LicencePage() {
             <div className="lg:col-span-4">
               <div className="mx-auto max-w-[260px] overflow-hidden rounded-[26px] border-4 border-white bg-white shadow-lg lg:mx-0">
                 <img
-                  src={pharmacistProfileImg}
-                  alt={pharmacyConfig.pharmacist.name}
+                  src={pharmacist?.photo || pharmacistProfileImg}
+                  alt={pharmacist?.fullName || 'Registered Pharmacist'}
                   className="aspect-[3/4] w-full object-cover object-top"
                 />
               </div>
@@ -107,14 +109,16 @@ export function LicencePage() {
             <div className="space-y-5 lg:col-span-8">
               <div>
                 <h3 className="text-2xl font-extrabold text-ink sm:text-3xl">
-                  {pharmacyConfig.pharmacist.name}
+                  {pharmacist?.fullName || 'Pharmacist Profile Pending'}
                 </h3>
                 <p className="mt-1 text-sm font-bold text-teal-dark">
-                  {pharmacyConfig.pharmacist.credentials} &bull;{' '}
-                  {pharmacyConfig.pharmacist.role}
+                  {pharmacist?.qualification || pharmacyConfig.pharmacist.credentials}{' '}
+                  &bull; {pharmacyConfig.pharmacist.role}
                 </p>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-                  {pharmacyConfig.pharmacist.shortBio}
+                  {pharmacist
+                    ? pharmacyConfig.pharmacist.shortBio
+                    : 'Pharmacist details can be updated anytime from the pharmacy counter management system.'}
                 </p>
               </div>
 
@@ -124,7 +128,7 @@ export function LicencePage() {
                     Registration Number
                   </p>
                   <p className="mt-1 text-sm font-extrabold text-ink">
-                    {pharmacyConfig.pharmacist.registrationNumber}
+                    {pharmacist?.registrationNumber || 'Available at Pharmacy Counter'}
                   </p>
                 </div>
 
@@ -153,7 +157,7 @@ export function LicencePage() {
                     Practice Location
                   </p>
                   <p className="mt-1 text-sm font-bold text-ink">
-                    {pharmacyConfig.contact.addressLine2}
+                    {publicPharmacyInfo.addressLine2}
                   </p>
                 </div>
               </div>

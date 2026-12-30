@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { Logo } from '../common/Logo';
 import { pharmacyConfig, getWhatsAppUrl } from '../../config/pharmacyConfig';
+import { usePharmacyStore } from '../../context/PharmacyStoreContext';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
+  const { publicPharmacyInfo } = usePharmacyStore();
   return (
     <footer className="mt-16 border-t border-[#EAE6F8] bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
@@ -101,17 +103,17 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <span>
-                  {pharmacyConfig.contact.addressLine1},{' '}
-                  {pharmacyConfig.contact.addressLine2}
+                  {publicPharmacyInfo.addressLine1},{' '}
+                  {publicPharmacyInfo.addressLine2}
                 </span>
               </li>
               <li>
                 <a
-                  href={pharmacyConfig.contact.phoneHref}
+                  href={publicPharmacyInfo.phoneHref}
                   className="inline-flex items-center gap-2.5 font-semibold text-ink transition-colors hover:text-royal-purple"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-royal-purple" aria-hidden="true" />
-                  {pharmacyConfig.contact.phoneDisplay}
+                  {publicPharmacyInfo.phoneDisplay}
                 </a>
               </li>
               <li>
@@ -131,7 +133,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#F0EDF8] pt-6 text-xs text-ink-soft sm:flex-row">
           <p>
-            &copy; {CURRENT_YEAR} {pharmacyConfig.brand.fullName}. All rights reserved.
+            &copy; {CURRENT_YEAR} {publicPharmacyInfo.name}. All rights reserved.
           </p>
           <p>Visit the pharmacy counter or contact us for stock enquiries.</p>
         </div>

@@ -7,6 +7,7 @@ import {
   Thermometer,
   MessageCircle,
   AlertCircle,
+  Pill,
 } from 'lucide-react';
 import { StockBadge } from '../common/StockBadge';
 import { getWhatsAppUrl } from '../../config/pharmacyConfig';
@@ -62,11 +63,17 @@ export function MedicineDetailModal({ medicine, onClose }) {
               : 'bg-lavender'
           }`}
         >
-          <img
-            src={medicine.image}
-            alt={medicine.name}
-            className="aspect-square w-full max-w-[260px] rounded-2xl object-cover shadow-md"
-          />
+          {medicine.image ? (
+            <img
+              src={medicine.image}
+              alt={medicine.name}
+              className="aspect-square w-full max-w-[260px] rounded-2xl object-cover shadow-md"
+            />
+          ) : (
+            <div className="flex aspect-square w-full max-w-[260px] items-center justify-center rounded-2xl bg-white/80 text-royal-purple/50 shadow-md">
+              <Pill className="h-20 w-20" aria-hidden="true" />
+            </div>
+          )}
         </div>
 
         {/* Info Side */}

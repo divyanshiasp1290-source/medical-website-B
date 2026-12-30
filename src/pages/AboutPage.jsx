@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import pharmacyInteriorImg from '../assets/images/pharmacy-interior.jpg';
 import { pharmacyConfig, getWhatsAppUrl } from '../config/pharmacyConfig';
+import { usePharmacyStore } from '../context/PharmacyStoreContext';
 import { pharmacyServices } from '../data/servicesData';
 import { SectionHeading } from '../components/common/SectionHeading';
 
@@ -27,6 +28,7 @@ const SERVICE_ICONS = {
 };
 
 export function AboutPage() {
+  const { publicPharmacyInfo } = usePharmacyStore();
   return (
     <div className="pb-10">
       {/* Lavender & Peach Intro Banner */}
@@ -36,13 +38,13 @@ export function AboutPage() {
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-royal-purple shadow-sm">
                 <Store className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-                About {pharmacyConfig.brand.fullName}
+                About {publicPharmacyInfo.name}
               </span>
               <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[2.65rem]">
                 Thoughtful pharmacy care, designed for everyday comfort.
               </h1>
               <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-                {pharmacyConfig.brand.fullName} is a neighbourhood retail pharmacy
+                {publicPharmacyInfo.name} is a neighbourhood retail pharmacy
                 focused on clear medicine display, friendly pharmacist guidance,
                 and a calm, welcoming store atmosphere.
               </p>
@@ -109,7 +111,7 @@ export function AboutPage() {
               Catalogue Refreshed
             </p>
             <p className="mt-1.5 text-sm font-bold text-ink">
-              {pharmacyConfig.storeDetails.lastCatalogueUpdate}
+              {publicPharmacyInfo.lastCatalogueUpdate}
             </p>
           </div>
         </div>
@@ -190,9 +192,9 @@ export function AboutPage() {
                 Visit or call ahead
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-                {pharmacyConfig.contact.addressLine1}
+                {publicPharmacyInfo.addressLine1}
                 <br />
-                {pharmacyConfig.contact.addressLine2}
+                {publicPharmacyInfo.addressLine2}
               </p>
               <p className="mt-1 text-xs font-semibold text-ink-soft">
                 {pharmacyConfig.contact.landmark}
@@ -201,11 +203,11 @@ export function AboutPage() {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={pharmacyConfig.contact.phoneHref}
+                href={publicPharmacyInfo.phoneHref}
                 className="inline-flex items-center gap-2 rounded-full bg-royal-purple px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-deep-purple"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                {pharmacyConfig.contact.phoneDisplay}
+                {publicPharmacyInfo.phoneDisplay}
               </a>
               <a
                 href={getWhatsAppUrl()}

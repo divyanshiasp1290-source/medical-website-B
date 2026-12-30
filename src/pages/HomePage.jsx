@@ -19,7 +19,7 @@ import pharmacyInteriorImg from '../assets/images/pharmacy-interior.jpg';
 import pharmacistProfileImg from '../assets/images/pharmacist-profile.jpg';
 import { pharmacyConfig, getWhatsAppUrl } from '../config/pharmacyConfig';
 import { quickHighlights, storePillars } from '../data/servicesData';
-import { medicineService } from '../services/medicineService';
+import { usePharmacyStore } from '../context/PharmacyStoreContext';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { MedicineCard } from '../components/medicines/MedicineCard';
 import { MedicineDetailModal } from '../components/medicines/MedicineDetailModal';
@@ -33,7 +33,8 @@ const HIGHLIGHT_ICONS = {
 
 export function HomePage() {
   const [selectedMedicine, setSelectedMedicine] = useState(null);
-  const featuredMedicines = medicineService.getFeaturedMedicines(4);
+  const { medicines, pharmacist, publicPharmacyInfo } = usePharmacyStore();
+  const featuredMedicines = medicines.slice(0, 4);
 
   return (
     <div className="pb-6">
@@ -102,7 +103,7 @@ export function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-peach/90 px-3 py-1.5 text-[#A74243]">
                   <Pill className="h-3.5 w-3.5" aria-hidden="true" />
-                  Catalogue Updated {pharmacyConfig.storeDetails.lastCatalogueUpdate}
+                  Catalogue Updated {publicPharmacyInfo.lastCatalogueUpdate}
                 </span>
               </div>
             </div>
@@ -284,8 +285,8 @@ export function HomePage() {
             <div className="md:col-span-4 lg:col-span-4">
               <div className="mx-auto max-w-[260px] overflow-hidden rounded-[28px] border-4 border-white bg-lavender-soft shadow-lg md:mx-0">
                 <img
-                  src={pharmacistProfileImg}
-                  alt={pharmacyConfig.pharmacist.name}
+                  src={pharmacist?.photo || pharmacistProfileImg}
+                  alt={pharmacist?.fullName || pharmacyConfig.pharmacist.name}
                   loading="lazy"
                   className="aspect-[3/4] w-full object-cover object-top"
                 />
@@ -299,9 +300,9 @@ export function HomePage() {
               </span>
 
               <h2 className="mt-3 text-2xl font-extrabold text-ink sm:text-3xl">
-                {pharmacyConfig.pharmacist.name},{' '}
+                {pharmacist?.fullName || 'To Be Updated'},{' '}
                 <span className="font-bold text-royal-purple">
-                  {pharmacyConfig.pharmacist.credentials}
+                  {pharmacist?.qualification || pharmacyConfig.pharmacist.credentials}
                 </span>
               </h2>
               <p className="mt-1 text-sm font-semibold text-ink-muted">
@@ -318,7 +319,7 @@ export function HomePage() {
                     Registration Number
                   </p>
                   <p className="mt-1 text-sm font-bold text-ink">
-                    {pharmacyConfig.pharmacist.registrationNumber}
+                    {pharmacist?.registrationNumber || 'Available at Counter'}
                   </p>
                 </div>
                 <div className="rounded-2xl bg-white/85 p-3.5 shadow-sm">
@@ -371,7 +372,7 @@ export function HomePage() {
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-lavender/90 sm:text-base">
                 Reach our counter directly by phone or WhatsApp before dropping
-                by {pharmacyConfig.contact.addressLine2}.
+                by {publicPharmacyInfo.addressLine2}.
               </p>
             </div>
 

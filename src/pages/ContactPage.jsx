@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import { pharmacyConfig, getWhatsAppUrl } from '../config/pharmacyConfig';
+import { usePharmacyStore } from '../context/PharmacyStoreContext';
 import { submitEnquiry } from '../services/enquiryService';
 import { DemoNotice } from '../components/common/DemoNotice';
 
@@ -37,6 +38,7 @@ function validateForm(values) {
 }
 
 export function ContactPage() {
+  const { publicPharmacyInfo } = usePharmacyStore();
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -79,7 +81,7 @@ export function ContactPage() {
                 Contact Us
               </span>
               <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
-                Reach {pharmacyConfig.brand.fullName}
+                Reach {publicPharmacyInfo.name}
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
                 Check medicine availability, store timings, or directions before
@@ -89,7 +91,7 @@ export function ContactPage() {
 
             <div className="flex flex-wrap gap-3">
               <a
-                href={pharmacyConfig.contact.phoneHref}
+                href={publicPharmacyInfo.phoneHref}
                 className="inline-flex items-center gap-2 rounded-full bg-royal-purple px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-deep-purple"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
@@ -122,10 +124,10 @@ export function ContactPage() {
                   Phone Number
                 </p>
                 <a
-                  href={pharmacyConfig.contact.phoneHref}
+                  href={publicPharmacyInfo.phoneHref}
                   className="mt-1 block text-base font-extrabold text-ink hover:text-royal-purple"
                 >
-                  {pharmacyConfig.contact.phoneDisplay}
+                  {publicPharmacyInfo.phoneDisplay}
                 </a>
               </div>
 
@@ -154,8 +156,7 @@ export function ContactPage() {
                   Complete Address
                 </p>
                 <p className="mt-1 text-sm font-extrabold text-ink sm:text-base">
-                  {pharmacyConfig.brand.fullName} —{' '}
-                  {pharmacyConfig.contact.fullAddress}
+                  {publicPharmacyInfo.name} — {publicPharmacyInfo.fullAddress}
                 </p>
                 <p className="mt-1 text-xs text-ink-muted">
                   {pharmacyConfig.contact.landmark}

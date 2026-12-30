@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, X, SlidersHorizontal, CalendarClock, Pill } from 'lucide-react';
-import { medicineService } from '../services/medicineService';
-import { pharmacyConfig } from '../config/pharmacyConfig';
+import { medicineCategories } from '../data/medicinesData';
+import { usePharmacyStore } from '../context/PharmacyStoreContext';
 import { MedicineCard } from '../components/medicines/MedicineCard';
 import { MedicineDetailModal } from '../components/medicines/MedicineDetailModal';
 
@@ -21,18 +21,27 @@ export function MedicinesPage() {
   const [stockFilter, setStockFilter] = useState('All');
   const [selectedMedicine, setSelectedMedicine] = useState(null);
 
-  const categories = useMemo(() => medicineService.getCategories(), []);
-  const allMedicines = useMemo(() => medicineService.getAllMedicines(), []);
+  const { medicines: allMedicines, publicPharmacyInfo } = usePharmacyStore();
+  const categories = medicineCategories;
 
-  const filteredMedicines = useMemo(
-    () =>
-      medicineService.filterMedicines({
-        query: searchQuery,
-        category: activeCategory,
-        stockFilter,
-      }),
-    [searchQuery, activeCategory, stockFilter]
-  );
+  const filteredMedicines = useMemo(() => {
+    const normalized = searchQuery.trim().toLowerCase();
+    return allMedicines.filter((med) => {
+      const matchesCategory =
+        activeCategory === 'All' || med.category === activeCategory;
+      const matchesStock =
+        stockFilter === 'All' ||
+        med.stockStatus === stockFilter ||
+        (stockFilter === 'Limited Stock' && med.stockStatus === 'Low Stock');
+      const matchesQuery =
+        !normalized ||
+        med.name.toLowerCase().includes(normalized) ||
+        (med.genericName || '').toLowerCase().includes(normalized) ||
+        med.manufacturer.toLowerCase().includes(normalized) ||
+        med.category.toLowerCase().includes(normalized);
+      return matchesCategory && matchesStock && matchesQuery;
+    });
+  }, [allMedicines, searchQuery, activeCategory, stockFilter]);
 
   const clearFilters = () => {
     setSearchQuery('');
@@ -102,7 +111,7 @@ export function MedicinesPage() {
 
             <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
               <CalendarClock className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-              Last updated: {pharmacyConfig.storeDetails.lastCatalogueUpdate}
+              Last updated: {publicPharmacyInfo.lastCatalogueUpdate}
             </div>
           </div>
         </div>

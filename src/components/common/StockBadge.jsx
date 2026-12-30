@@ -9,6 +9,11 @@ const STATUS_STYLES = {
     text: 'text-[#845C00]',
     dot: 'bg-[#D99B00]',
   },
+  'Low Stock': {
+    bg: 'bg-soft-yellow',
+    text: 'text-[#845C00]',
+    dot: 'bg-[#D99B00]',
+  },
   'Out of Stock': {
     bg: 'bg-peach',
     text: 'text-[#B53D3E]',

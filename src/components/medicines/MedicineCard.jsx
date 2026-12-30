@@ -1,4 +1,4 @@
-import { CalendarClock, Building2, ArrowUpRight } from 'lucide-react';
+import { CalendarClock, Building2, ArrowUpRight, Pill } from 'lucide-react';
 import { StockBadge } from '../common/StockBadge';
 
 const TONE_MAP = {
@@ -35,12 +35,18 @@ export function MedicineCard({ medicine, onSelect, compact = false }) {
       <div
         className={`relative aspect-[4/3] w-full overflow-hidden ${tone.imageBg}`}
       >
-        <img
-          src={medicine.image}
-          alt={`${medicine.name} — ${medicine.strength}`}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-        />
+        {medicine.image ? (
+          <img
+            src={medicine.image}
+            alt={`${medicine.name} — ${medicine.strength}`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-royal-purple/50">
+            <Pill className="h-14 w-14" aria-hidden="true" />
+          </div>
+        )}
         <div className="absolute left-3 top-3">
           <StockBadge status={medicine.stockStatus} />
         </div>
